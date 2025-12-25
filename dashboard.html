@@ -1,0 +1,2290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentra | AI-Powered Psychology & Mood Tracking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@400;500;700&family=Pacifico&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6C63FF;
+            --primary-light: #8A84FF;
+            --secondary: #FF6584;
+            --accent: #36D1DC;
+            --accent-pink: #FF6B8B;
+            --accent-green: #06D6A0;
+            --accent-yellow: #FFD166;
+            --accent-purple: #9D4EDD;
+            --dark: #2D2B55;
+            --light: #F8F9FF;
+            --gray: #E6E9FF;
+            --text: #333366;
+            --card-bg: #FFFFFF;
+            --header-bg: rgba(255, 255, 255, 0.95);
+            --transition: all 0.3s ease;
+            --graph-grid: rgba(0, 0, 0, 0.1);
+            --graph-text: rgba(0, 0, 0, 0.6);
+            --graph-bg: rgba(0, 0, 0, 0.05);
+            --stat-card-text: var(--text);
+        }
+
+        .dark-mode {
+            --primary: #8A84FF;
+            --primary-light: #6C63FF;
+            --secondary: #FF8FA3;
+            --accent: #5CE1E6;
+            --accent-pink: #FF8FA3;
+            --accent-green: #06D6A0;
+            --accent-yellow: #FFD166;
+            --accent-purple: #B57EDC;
+            --dark: #F8F9FF;
+            --light: #121212;
+            --gray: #2A2A3A;
+            --text: #E6E9FF;
+            --card-bg: #1E1E2E;
+            --header-bg: rgba(30, 30, 46, 0.95);
+            --graph-grid: rgba(255, 255, 255, 0.1);
+            --graph-text: rgba(255, 255, 255, 0.6);
+            --graph-bg: rgba(255, 255, 255, 0.08);
+            --stat-card-text: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--light);
+            overflow-x: hidden;
+            transition: var(--transition);
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--header-bg);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            z-index: 1001;
+        }
+
+        .logo-image {
+            height: 100px;
+            width: auto;
+            transition: var(--transition);
+        }
+
+        .logo-text {
+            font-family: 'Pacifico', cursive;
+            font-size: 2rem;
+            font-weight: 400;
+            background: linear-gradient(135deg, var(--primary), var(--accent-pink), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-left: 12px;
+            transition: var(--transition);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links li {
+            margin-left: 35px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            color: var(--text);
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 8px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle:hover {
+            color: var(--primary);
+            background: rgba(108, 99, 255, 0.1);
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, var(--primary), var(--accent-pink));
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(108, 99, 255, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(108, 99, 255, 0.4);
+        }
+
+        .cta-button i {
+            margin-left: 8px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 0 100px;
+            display: flex;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--light) 0%, var(--gray) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--primary-light) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+            opacity: 0.1;
+        }
+
+        .hero-content {
+            flex: 1;
+            padding-right: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+            background: linear-gradient(135deg, var(--primary), var(--accent-pink), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: var(--text);
+            max-width: 600px;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .secondary-button {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .secondary-button:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .hero-image {
+            flex: 1;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .phone-mockup {
+            width: 320px;
+            height: 620px;
+            background: linear-gradient(145deg, var(--primary-light), var(--accent));
+            border-radius: 45px;
+            position: relative;
+            box-shadow: 0 30px 60px rgba(108, 99, 255, 0.3);
+            overflow: hidden;
+            border: 8px solid var(--dark);
+            transform: perspective(1000px) rotateY(-10deg);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: perspective(1000px) rotateY(-10deg) translateY(0);
+            }
+
+            50% {
+                transform: perspective(1000px) rotateY(-10deg) translateY(-20px);
+            }
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background-color: var(--card-bg);
+            border-radius: 30px;
+            padding: 20px 15px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .screen-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .screen-title {
+            color: var(--primary);
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* Mood Graph Styles */
+        .mood-visual {
+            padding: 12px;
+            border-radius: 15px;
+            background: var(--graph-bg);
+            margin-top: 10px;
+        }
+
+        .mood-graph-container {
+            position: relative;
+            height: 120px;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .mood-graph {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: var(--graph-bg);
+            border-radius: 8px;
+            padding: 15px 20px;
+            overflow: visible;
+        }
+
+        .mood-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+
+        .grid-line {
+            width: 1px;
+            height: 100%;
+            background: var(--graph-grid);
+            position: relative;
+        }
+
+        .grid-line:before {
+            content: '';
+            position: absolute;
+            left: -15px;
+            top: 100%;
+            color: var(--graph-text);
+            font-size: 10px;
+            transform: translateY(-100%);
+        }
+
+        .grid-line:nth-child(1):before {
+            content: 'Mon';
+        }
+
+        .grid-line:nth-child(2):before {
+            content: 'Tue';
+        }
+
+        .grid-line:nth-child(3):before {
+            content: 'Wed';
+        }
+
+        .grid-line:nth-child(4):before {
+            content: 'Thu';
+        }
+
+        .grid-line:nth-child(5):before {
+            content: 'Fri';
+        }
+
+        .grid-line:nth-child(6):before {
+            content: 'Sat';
+        }
+
+        .grid-line:nth-child(7):before {
+            content: 'Sun';
+        }
+
+        .mood-axis {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--graph-grid);
+        }
+
+        .axis-label {
+            position: absolute;
+            color: var(--graph-text);
+            font-size: 9px;
+            font-weight: 600;
+            left: 5px;
+            transform: translateY(-100%);
+        }
+
+        .mood-line-path {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            left: 0;
+            top: 0;
+            fill: none;
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            z-index: 2;
+        }
+
+        .mood-dot {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: white;
+            border: 2px solid var(--primary);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 3;
+            transform: translate(-50%, -50%);
+        }
+
+        .mood-dot:hover {
+            transform: translate(-50%, -50%) scale(1.3);
+        }
+
+        .mood-dot.active {
+            transform: translate(-50%, -50%) scale(1.2);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+        }
+
+        .mood-legend {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+            padding: 0 10px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            color: var(--text);
+            font-size: 11px;
+        }
+
+        .legend-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+
+        .legend-stress {
+            background: #FF6B6B;
+        }
+
+        .legend-neutral {
+            background: #FFD166;
+        }
+
+        .legend-calm {
+            background: #06D6A0;
+        }
+
+        .mood-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            padding: 8px 15px;
+            background: var(--graph-bg);
+            border-radius: 8px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-weight: bold;
+            font-size: 13px;
+            color: var(--stat-card-text) !important;
+        }
+
+        .stat-label {
+            color: var(--text);
+            opacity: 0.7;
+            font-size: 9px;
+            margin-top: 2px;
+            text-transform: uppercase;
+        }
+
+        .mood-very-happy {
+            background: #06D6A0;
+        }
+
+        .mood-happy {
+            background: #83E8BA;
+        }
+
+        .mood-neutral {
+            background: #FFD166;
+        }
+
+        .mood-sad {
+            background: #FF9B71;
+        }
+
+        .mood-very-sad {
+            background: #FF6B6B;
+        }
+
+        @keyframes drawLine {
+            from {
+                stroke-dashoffset: 1000;
+            }
+
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        .line-animated {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: drawLine 2s ease-out forwards;
+        }
+
+        .trend-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 8px;
+            font-size: 11px;
+        }
+
+        .trend-up {
+            color: #06D6A0;
+        }
+
+        .trend-down {
+            color: #FF6B6B;
+        }
+
+        .trend-stable {
+            color: #FFD166;
+        }
+
+        .trend-indicator i {
+            margin-right: 4px;
+        }
+
+        .insight-box h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        .insight-box p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Takvim Görünümü - İlk görsele göre düzenlendi */
+        .calendar-screen {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .calendar-container {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--graph-grid);
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .calendar-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .calendar-month {
+            font-size: 0.9rem;
+            font-weight: 400;
+            opacity: 0.7;
+        }
+
+        .calendar-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.75rem;
+        }
+
+        .calendar-table th {
+            padding: 8px 2px;
+            color: var(--text);
+            opacity: 0.6;
+            font-weight: 600;
+            text-align: center;
+            font-size: 0.7rem;
+        }
+
+        .calendar-table td {
+            padding: 8px 2px;
+            text-align: center;
+            color: var(--text);
+            font-weight: 500;
+            border-radius: 8px;
+            transition: all 0.2s;
+            font-size: 0.75rem;
+        }
+
+        .calendar-table td.today {
+            background: linear-gradient(135deg, var(--primary), var(--accent-pink));
+            color: white;
+            font-weight: 700;
+        }
+
+        .calendar-table td.other-month {
+            opacity: 0.3;
+        }
+
+        .calendar-table td:hover {
+            background: rgba(108, 99, 255, 0.1);
+        }
+
+        /* Motivation Card */
+        .motivation-card {
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.1), rgba(255, 107, 139, 0.1));
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            border: 1px solid rgba(108, 99, 255, 0.2);
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .motivation-title {
+            color: var(--primary);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .motivation-text {
+            font-size: 0.8rem;
+            line-height: 1.5;
+            color: var(--text);
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .motivation-author {
+            margin-top: 8px;
+            font-size: 0.7rem;
+            color: var(--text);
+            opacity: 0.6;
+            text-align: right;
+        }
+
+        /* Features Section */
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--text);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .features {
+            padding: 100px 0;
+            background-color: var(--light);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-card {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px 30px;
+            transition: var(--transition);
+            border: 1px solid rgba(108, 99, 255, 0.1);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(108, 99, 255, 0.15);
+            border-color: var(--primary);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--accent-pink));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            font-size: 2rem;
+            color: white;
+            box-shadow: 0 10px 20px rgba(108, 99, 255, 0.3);
+        }
+
+        .feature-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .feature-card p {
+            color: var(--text);
+            opacity: 0.9;
+            flex: 1;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--gray) 0%, var(--light) 100%);
+        }
+
+        .steps-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: 50px;
+            position: relative;
+        }
+
+        .steps-container::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 10%;
+            width: 80%;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--accent-pink));
+            z-index: 0;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            padding: 0 20px;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-number {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--accent-pink));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0 auto 30px;
+            box-shadow: 0 10px 20px rgba(108, 99, 255, 0.3);
+            border: 5px solid var(--light);
+        }
+
+        .step h3 {
+            margin-bottom: 20px;
+            color: var(--dark);
+            font-size: 1.5rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 100px 0;
+            background-color: var(--light);
+        }
+
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .testimonial {
+            background-color: var(--card-bg);
+            border-radius: 25px;
+            padding: 50px;
+            box-shadow: 0 20px 40px rgba(108, 99, 255, 0.1);
+            text-align: center;
+            border: 1px solid rgba(108, 99, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        .testimonial:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(108, 99, 255, 0.2);
+        }
+
+        .user-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent-pink));
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            box-shadow: 0 10px 20px rgba(108, 99, 255, 0.3);
+        }
+
+        .testimonial p {
+            font-style: italic;
+            margin-bottom: 30px;
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        .user-name {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .user-traits {
+            color: var(--text);
+            opacity: 0.8;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 120px 0;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent-pink) 100%);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+        }
+
+        .cta-section h2 {
+            font-size: 3rem;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-section p {
+            font-size: 1.3rem;
+            margin-bottom: 50px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-button.light {
+            background: white;
+            color: var(--primary);
+            font-size: 1.1rem;
+            padding: 15px 40px;
+        }
+
+        .cta-button.light:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255, 255, 255, 0.3);
+        }
+
+        .app-stores {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 50px;
+            position: relative;
+            z-index: 1;
+            flex-wrap: wrap;
+        }
+
+        .app-store-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .app-store-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .app-store-btn i {
+            font-size: 1.8rem;
+        }
+
+        .store-text {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .store-text span:first-child {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .store-text span:last-child {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--card-bg);
+            color: var(--text);
+            padding: 80px 0 30px;
+            border-top: 1px solid rgba(108, 99, 255, 0.1);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            color: var(--dark);
+            margin-bottom: 25px;
+            font-size: 1.4rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--accent-pink));
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: var(--text);
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .footer-links a i {
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        .footer-about p {
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .social-icons a {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .social-icons a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(108, 99, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 140px;
+            }
+
+            .hero-content {
+                padding-right: 0;
+                margin-bottom: 80px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .phone-mockup {
+                transform: perspective(1000px) rotateY(0);
+            }
+
+            .steps-container::before {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+                background: none;
+                border: none;
+                font-size: 1.5rem;
+                color: var(--text);
+                cursor: pointer;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .section-title h2 {
+                font-size: 2.3rem;
+            }
+
+            .phone-mockup {
+                width: 280px;
+                height: 540px;
+            }
+
+            .cta-section h2 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .app-stores {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .app-store-btn {
+                width: 100%;
+                max-width: 250px;
+                justify-content: center;
+            }
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text);
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .mobile-menu-btn:hover {
+            background: rgba(108, 99, 255, 0.1);
+        }
+
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            height: 100vh;
+            background: var(--card-bg);
+            z-index: 1000;
+            transition: right 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .mobile-nav.active {
+            right: 0;
+        }
+
+        .mobile-nav-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: var(--text);
+            cursor: pointer;
+        }
+
+        .mobile-nav-links {
+            list-style: none;
+            text-align: center;
+        }
+
+        .mobile-nav-links li {
+            margin: 25px 0;
+        }
+
+        .mobile-nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 1.8rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .mobile-nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Animation classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Ortak Ekran Bileşenleri */
+        .screen-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            width: 100%;
+        }
+
+        .mentra-logo {
+            font-family: 'Pacifico', cursive;
+            font-weight: 400;
+            font-size: 1.3rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Slide 1: Günlük Listesi (WhatsApp görüntüsüne göre) */
+        .write-diary-btn {
+            background: linear-gradient(135deg, var(--primary), var(--accent-pink));
+            color: white;
+            width: 100%;
+            padding: 12px;
+            border-radius: 25px;
+            border: none;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(108, 99, 255, 0.2);
+        }
+
+        .diary-item {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 12px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--graph-grid);
+            transition: var(--transition);
+        }
+
+        .diary-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .diary-info h6 {
+            font-size: 0.7rem;
+            color: var(--text);
+            opacity: 0.6;
+            margin-bottom: 2px;
+        }
+
+        .diary-info p {
+            font-size: 0.75rem;
+            color: var(--text);
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 120px;
+        }
+
+        .advice-btn {
+            background: linear-gradient(135deg, var(--accent-green), var(--accent));
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .advice-btn.blue {
+            background: linear-gradient(135deg, #3498db, var(--primary));
+        }
+
+        /* Slide 2: Takvim ve Motivasyon (PNG görüntüsüne göre) */
+        .calendar-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 15px;
+            border: 1px solid var(--graph-grid);
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            text-align: center;
+        }
+
+        .day-name {
+            font-size: 0.55rem;
+            font-weight: 700;
+            color: var(--text);
+            opacity: 0.5;
+        }
+
+        .day-num {
+            font-size: 0.7rem;
+            padding: 5px;
+            color: var(--text);
+        }
+
+        .day-num.active {
+            background: linear-gradient(135deg, var(--primary), var(--accent-pink));
+            color: white;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .motivation-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 15px;
+            border: 1px solid var(--graph-grid);
+        }
+
+        .motivation-card h6 {
+            color: var(--text);
+            font-size: 0.8rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .motivation-text {
+            font-size: 0.75rem;
+            font-style: italic;
+            line-height: 1.4;
+            color: var(--text);
+            opacity: 0.8;
+        }
+
+        /* Alt Navigasyon Barı (Tüm ekranlarda sabit) */
+        .app-bottom-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--card-bg);
+            padding: 15px;
+            display: flex;
+            justify-content: space-around;
+            border-top: 1px solid var(--graph-grid);
+        }
+
+        .nav-icon {
+            font-size: 1.1rem;
+            color: var(--text);
+            opacity: 0.6;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-icon:hover,
+        .nav-icon.active {
+            opacity: 1;
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* App Slides */
+        .app-slide {
+            display: none;
+            flex-direction: column;
+            height: 100%;
+            padding-bottom: 70px;
+            /* Bottom nav için yer bırak */
+            overflow-y: auto;
+        }
+
+        .app-slide.active {
+            display: flex;
+        }
+
+        /* Home Page */
+        .home-page {
+            padding: 15px;
+        }
+
+        /* Advice Page */
+        .advice-page {
+            padding: 15px;
+        }
+
+        .advice-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid var(--graph-grid);
+        }
+
+        .advice-card h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .advice-card p {
+            font-size: 0.8rem;
+            line-height: 1.5;
+            color: var(--text);
+        }
+
+        /* Mood Page */
+        .mood-page {
+            padding: 15px;
+        }
+
+        /* Mood dots color coding */
+        .mood-dot.very-happy {
+            background: #06D6A0;
+            border-color: #06D6A0;
+        }
+
+        .mood-dot.happy {
+            background: #83E8BA;
+            border-color: #83E8BA;
+        }
+
+        .mood-dot.neutral {
+            background: #FFD166;
+            border-color: #FFD166;
+        }
+
+        .mood-dot.sad {
+            background: #FF9B71;
+            border-color: #FF9B71;
+        }
+
+        .mood-dot.very-sad {
+            background: #FF6B6B;
+            border-color: #FF6B6B;
+        }
+
+        /* App Screen Animation */
+        .app-slide {
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <img src="logo.png" alt="Mentra Logo" class="logo-image">
+                <span class="logo-text">Mentra</span>
+            </a>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#download">Download</a></li>
+                <li>
+                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </li>
+                <li><button class="cta-button">Get Started <i class="fas fa-arrow-right"></i></button></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="mobile-nav" id="mobileNav">
+        <button class="mobile-nav-close" id="mobileNavClose">
+            <i class="fas fa-times"></i>
+        </button>
+        <ul class="mobile-nav-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#download">Download</a></li>
+            <li><a href="#" id="mobileThemeToggle">Toggle Theme</a></li>
+            <li><button class="cta-button" style="margin-top: 20px;">Get Started</button></li>
+        </ul>
+    </div>
+
+    <section class="hero">
+        <div class="container" style="display: flex; align-items: center;">
+            <div class="hero-content">
+                <h1 class="fade-in">Your Personal <span>Psychological</span> Companion</h1>
+                <p class="fade-in">Mentra is more than a diary — it’s a mirror for your mind. Track your mood, write
+                    your thoughts, and get personalized AI guidance tailored to your personality and zodiac sign — all
+                    in one intelligent emotional companion.</p>
+                <div class="hero-buttons fade-in">
+                    <button class="cta-button">Start Your Journey <i class="fas fa-heart"></i></button>
+                    <button class="secondary-button">Learn More</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="phone-mockup fade-in">
+                    <div class="phone-screen" id="phoneSlider">
+                        <!-- Advice Page (Calendar & Motivation) - İLK SAYFA -->
+                        <div class="app-slide advice-page active" id="advicePage">
+                            <div class="screen-nav">
+                                <div class="mentra-logo">Mentra</div>
+                                <i class="far fa-comment-dots" style="color: var(--text); opacity: 0.7;"></i>
+                            </div>
+
+                            <!-- Takvim - İlk görsele göre büyütülmüş versiyon -->
+                            <div class="calendar-container">
+                                <div class="calendar-header">
+                                    <i class="fas fa-chevron-left"
+                                        style="font-size: 0.8rem; color: var(--text); cursor: pointer;"></i>
+                                    <div>
+                                        <div class="calendar-title">December 2025</div>
+                                    </div>
+                                    <i class="fas fa-chevron-right"
+                                        style="font-size: 0.8rem; color: var(--text); cursor: pointer;"></i>
+                                </div>
+
+                                <table class="calendar-table">
+                                    <thead>
+                                        <tr>
+                                            <th>SUN</th>
+                                            <th>MON</th>
+                                            <th>TUE</th>
+                                            <th>WED</th>
+                                            <th>THU</th>
+                                            <th>FRI</th>
+                                            <th>SAT</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="other-month">30</td>
+                                            <td>1</td>
+                                            <td>2</td>
+                                            <td>3</td>
+                                            <td>4</td>
+                                            <td>5</td>
+                                            <td>6</td>
+                                        </tr>
+                                        <tr>
+                                            <td>7</td>
+                                            <td>8</td>
+                                            <td>9</td>
+                                            <td>10</td>
+                                            <td>11</td>
+                                            <td>12</td>
+                                            <td>13</td>
+                                        </tr>
+                                        <tr>
+                                            <td>14</td>
+                                            <td>15</td>
+                                            <td>16</td>
+                                            <td>17</td>
+                                            <td>18</td>
+                                            <td>19</td>
+                                            <td>20</td>
+                                        </tr>
+                                        <tr>
+                                            <td>21</td>
+                                            <td>22</td>
+                                            <td>23</td>
+                                            <td class="today">24</td>
+                                            <td>25</td>
+                                            <td>26</td>
+                                            <td>27</td>
+                                        </tr>
+                                        <tr>
+                                            <td>28</td>
+                                            <td>29</td>
+                                            <td>30</td>
+                                            <td>31</td>
+                                            <td class="other-month">1</td>
+                                            <td class="other-month">2</td>
+                                            <td class="other-month">3</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Motivasyon Kartı -->
+                            <div class="motivation-card">
+                                <div class="motivation-title">
+                                    <i class="fas fa-sparkles" style="color: var(--primary);"></i> Daily Motivation
+                                </div>
+                                <div class="motivation-text">
+                                    "My anxiety doesn't come from thinking about the future but from wanting to control
+                                    it."
+                                </div>
+                                <div class="motivation-author">~ Hugh Prather</div>
+                            </div>
+
+                            <!-- Today's Insight Kartı (ENFJ kartı kaldırıldı, bununla değiştirildi) -->
+                            <div class="insight-box"
+                                style="margin-top: 15px; padding: 12px; background: linear-gradient(135deg, rgba(108, 99, 255, 0.1), rgba(255, 107, 139, 0.1)); border-radius: 12px; border: 1px solid rgba(108, 99, 255, 0.2);">
+                                <h4 style="color: var(--primary); font-size: 0.9rem; margin-bottom: 8px;">
+                                    <i class="fas fa-lightbulb" style="color: var(--accent-yellow);"></i> Today's
+                                    Insight
+                                </h4>
+                                <p style="font-size: 0.75rem; line-height: 1.5; color: var(--text);">
+                                    Your mood has improved 12% this week! Keep up the positive momentum with regular
+                                    journaling.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Home Page (Diary List) - İKİNCİ SAYFA -->
+                        <div class="app-slide home-page" id="homePage">
+                            <div class="screen-nav">
+                                <div class="mentra-logo">Mentra</div>
+                                <i class="fas fa-sync-alt" style="font-size: 0.9rem; opacity: 0.5;"></i>
+                            </div>
+
+                            <button class="write-diary-btn">
+                                <i class="fas fa-pencil-alt"></i> Write diary
+                            </button>
+
+                            <div style="font-size: 0.85rem; font-weight: 700; margin-bottom: 12px; color: var(--text);">
+                                Your previous diaries</div>
+
+                            <div class="diary-item">
+                                <div class="diary-info">
+                                    <h6>24 December, 2025</h6>
+                                    <p>I'm very stressed now...</p>
+                                </div>
+                                <button class="advice-btn">
+                                    <i class="far fa-eye"></i> See Advice
+                                </button>
+                            </div>
+
+                            <div class="diary-item">
+                                <div class="diary-info">
+                                    <h6>23 December, 2025</h6>
+                                    <p>Today was productive and calm</p>
+                                </div>
+                                <button class="advice-btn blue">
+                                    <i class="fas fa-sparkles"></i> Get Advice
+                                </button>
+                            </div>
+
+                            <div class="diary-item">
+                                <div class="diary-info">
+                                    <h6>22 December, 2025</h6>
+                                    <p>Feeling anxious about the future</p>
+                                </div>
+                                <button class="advice-btn">
+                                    <i class="far fa-eye"></i> See Advice
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Mood Page (Graph) - ÜÇÜNCÜ SAYFA -->
+                        <div class="app-slide mood-page" id="moodPage">
+                            <div class="screen-header">
+                                <div class="screen-title">Mood Tracker</div>
+                                <div style="color: var(--primary); font-size: 0.9rem;">December 2025</div>
+                            </div>
+
+                            <div class="mood-visual">
+                                <div class="mood-graph-container">
+                                    <div class="mood-graph" id="mood-graph-wrapper">
+                                        <div class="mood-grid">
+                                            <div class="grid-line"></div>
+                                            <div class="grid-line"></div>
+                                            <div class="grid-line"></div>
+                                            <div class="grid-line"></div>
+                                            <div class="grid-line"></div>
+                                            <div class="grid-line"></div>
+                                            <div class="grid-line"></div>
+                                        </div>
+                                        <div class="mood-axis" style="top: 15%;">
+                                            <div class="axis-label">High</div>
+                                        </div>
+                                        <div class="mood-axis" style="top: 50%;">
+                                            <div class="axis-label">Medium</div>
+                                        </div>
+                                        <div class="mood-axis" style="top: 85%;">
+                                            <div class="axis-label">Low</div>
+                                        </div>
+                                        <svg class="mood-line-path">
+                                            <defs>
+                                                <linearGradient id="mood-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                                    <stop offset="0%" stop-color="#06D6A0" />
+                                                    <stop offset="50%" stop-color="#FFD166" />
+                                                    <stop offset="100%" stop-color="#FF6B6B" />
+                                                </linearGradient>
+                                            </defs>
+                                            <path id="mood-path" d="" stroke="url(#mood-gradient)"
+                                                class="line-animated"></path>
+                                        </svg>
+                                        <div class="mood-dot very-happy dot-1" data-mood="Very Happy"
+                                            style="left: 7.5%; top: 15%;"></div>
+                                        <div class="mood-dot happy dot-2" data-mood="Happy"
+                                            style="left: 21%; top: 30%;"></div>
+                                        <div class="mood-dot neutral dot-3" data-mood="Neutral"
+                                            style="left: 34.5%; top: 50%;"></div>
+                                        <div class="mood-dot sad dot-4" data-mood="Sad" style="left: 48%; top: 70%;">
+                                        </div>
+                                        <div class="mood-dot very-sad dot-5" data-mood="Very Sad"
+                                            style="left: 61.5%; top: 85%;"></div>
+                                        <div class="mood-dot neutral dot-6" data-mood="Neutral"
+                                            style="left: 75%; top: 50%;"></div>
+                                        <div class="mood-dot happy dot-7" data-mood="Happy"
+                                            style="left: 88.5%; top: 30%;"></div>
+                                    </div>
+                                </div>
+                                <div class="mood-legend">
+                                    <div class="legend-item">
+                                        <div class="legend-color legend-stress"></div><span>Stress</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-color legend-neutral"></div><span>Neutral</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-color legend-calm"></div><span>Calm</span>
+                                    </div>
+                                </div>
+                                <div class="mood-stats">
+                                    <div class="stat-item">
+                                        <div class="stat-value">4.2</div>
+                                        <div class="stat-label">Avg Mood</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value">+12%</div>
+                                        <div class="stat-label">Weekly</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value">7 days</div>
+                                        <div class="stat-label">Streak</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="insight-box"
+                                style="margin-top: 15px; padding: 10px; background: var(--graph-bg); border-radius: 10px;">
+                                <h4>Weekly Summary</h4>
+                                <p style="font-size: 0.7rem;">Your mood shows positive trends this week. The most stable
+                                    days were Wednesday and Friday.</p>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Navigation -->
+                        <div class="app-bottom-nav" id="bottomNav">
+                            <i class="nav-icon fas fa-home" data-page="advicePage"></i>
+                            <i class="nav-icon far fa-lightbulb" data-page="homePage"></i>
+                            <i class="nav-icon far fa-smile" data-page="moodPage"></i>
+                            <i class="nav-icon far fa-user" data-page="profilePage"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="fade-in">Powerful Features for Mental Wellness</h2>
+                <p class="fade-in">Mentra combines psychology, astrology, and AI to give you personalized insights into
+                    your emotional world.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>AI-Powered Diary</h3>
+                    <p>Write daily entries and receive intelligent insights based on sentiment analysis and
+                        psychological patterns. Our AI understands context and provides meaningful feedback.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-astronaut"></i>
+                    </div>
+                    <h3>Personality & Sign Analysis</h3>
+                    <p>Get advice tailored to your Myers-Briggs personality type and zodiac sign for hyper-personalized
+                        guidance that evolves with your emotional journey.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Mood Visualization</h3>
+                    <p>Track your emotional patterns with beautiful graphs and see your progress over days, weeks, and
+                        months. Identify triggers and celebrate improvements.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Intelligent Advice</h3>
+                    <p>Receive actionable psychological advice based on your current mood, personality, and life
+                        circumstances. Evidence-based strategies for mental wellbeing.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="fade-in">How Mentra Works</h2>
+                <p class="fade-in">Three simple steps to better mental wellness and self-understanding.</p>
+            </div>
+            <div class="steps-container">
+                <div class="step fade-in">
+                    <div class="step-number">1</div>
+                    <h3>Create Your Profile</h3>
+                    <p>Set up your psychological profile with personality type and zodiac sign for personalized insights
+                        that grow with you.</p>
+                </div>
+                <div class="step fade-in">
+                    <div class="step-number">2</div>
+                    <h3>Write & Reflect</h3>
+                    <p>Journal your thoughts daily. Our AI analyzes your writing to detect mood patterns, emotional
+                        states, and growth opportunities.</p>
+                </div>
+                <div class="step fade-in">
+                    <div class="step-number">3</div>
+                    <h3>Get Insights & Track Progress</h3>
+                    <p>Receive personalized advice and visualize your emotional journey with interactive mood charts and
+                        progress reports.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="fade-in">What Our Users Say</h2>
+                <p class="fade-in">Join thousands who have discovered more about themselves with Mentra.</p>
+            </div>
+            <div class="testimonial-slider">
+                <div class="testimonial fade-in">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <p>"Mentra helped me understand my emotional patterns in ways I never could before. The
+                        personality-based advice is surprisingly accurate and has genuinely improved my self-awareness
+                        and relationships."</p>
+                    <div class="user-name">Sarah Johnson</div>
+                    <div class="user-traits">ENFP • Libra • User for 8 months</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="download" class="cta-section">
+        <div class="container">
+            <h2 class="fade-in">Start Your Journey to Self-Discovery</h2>
+            <p class="fade-in">Download Mentra today and begin tracking your mood, writing with purpose, and receiving
+                personalized psychological guidance based on who you truly are.</p>
+            <button class="cta-button light fade-in">Download Soon <i class="fas fa-download"></i></button>
+            <div class="app-stores fade-in">
+                <a href="#" class="app-store-btn">
+                    <i class="fab fa-apple"></i>
+                    <div class="store-text">
+                        <span>Download on the</span>
+                        <span>App Store</span>
+                    </div>
+                </a>
+                <a href="#" class="app-store-btn">
+                    <i class="fab fa-google-play"></i>
+                    <div class="store-text">
+                        <span>Get it on</span>
+                        <span>Google Play</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column footer-about">
+                    <a href="#" class="logo">
+                        <img src="logo.png" alt="Mentra Logo" class="logo-image">
+                        <span class="logo-text">Mentra</span>
+                    </a>
+                    <p>Your AI-powered psychological companion for mood tracking, diary writing, and personalized advice
+                        based on personality and astrology.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Features</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> AI Diary Analysis</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Personality-Based Advice</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Mood Tracking</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Zodiac Sign Insights</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Progress Visualization</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Company</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Terms of Service</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Download</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> iOS App Store</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Android Google Play</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Web Version</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> System Requirements</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Release Notes</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Mentra. All rights reserved. This is a promotional website for a concept application.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Dark Mode Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const mobileThemeToggle = document.getElementById('mobileThemeToggle');
+        const body = document.body;
+
+        // Check for saved theme
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+        if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+            body.classList.add('dark-mode');
+            updateThemeIcon(true);
+        }
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            const isDark = body.classList.contains('dark-mode');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            updateThemeIcon(isDark);
+        });
+
+        mobileThemeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            const isDark = body.classList.contains('dark-mode');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            updateThemeIcon(isDark);
+            closeMobileMenu();
+        });
+
+        function updateThemeIcon(isDark) {
+            const icon = themeToggle.querySelector('i');
+            icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+        }
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        const mobileNavClose = document.getElementById('mobileNavClose');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileNav.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        mobileNavClose.addEventListener('click', closeMobileMenu);
+
+        function closeMobileMenu() {
+            mobileNav.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.querySelectorAll('.mobile-nav-links a').forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Scroll animations
+        const fadeElements = document.querySelectorAll('.fade-in');
+        function checkScroll() {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                if (elementTop < window.innerHeight - 100) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+        window.addEventListener('load', checkScroll);
+        window.addEventListener('scroll', checkScroll);
+
+        // Button interactions
+        document.querySelectorAll('.cta-button').forEach(button => {
+            button.addEventListener('click', function () {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                    alert('Thank you for your interest in Mentra! This is a concept demonstration.');
+                }, 200);
+            });
+        });
+
+        // App Navigation - Bottom bar sadece gösterge amaçlı, sayfaları değiştirmiyor
+        const navIcons = document.querySelectorAll('.nav-icon');
+        const slides = document.querySelectorAll('.app-slide');
+
+        // Başlangıçta bottom bar ikonlarını aktif duruma getir
+        navIcons[0].classList.add('active');
+
+        // Auto-slide rotation - Her 5 saniyede bir
+        let currentSlide = 0;
+        const totalSlides = 3;
+        const slideIds = ['advicePage', 'homePage', 'moodPage'];
+
+        function rotateSlides() {
+            // Önceki slaytı kapat
+            slides.forEach(slide => slide.classList.remove('active'));
+
+            // Bottom bar ikonlarını güncelle
+            navIcons.forEach((icon, index) => {
+                if (index === currentSlide) {
+                    icon.classList.add('active');
+                } else {
+                    icon.classList.remove('active');
+                }
+            });
+
+            // Yeni slaytı göster
+            const nextSlide = document.getElementById(slideIds[currentSlide]);
+            nextSlide.classList.add('active');
+
+            // Eğer mood page ise grafiği güncelle
+            if (slideIds[currentSlide] === 'moodPage') {
+                setTimeout(updateMoodLine, 100);
+            }
+
+            // Sıradaki slayt için sayaç
+            currentSlide = (currentSlide + 1) % totalSlides;
+        }
+
+        // Mood Graph Logic
+        function initMoodGraph() {
+            const dots = document.querySelectorAll('.mood-dot');
+            const moodPath = document.getElementById('mood-path');
+            const container = document.getElementById('mood-graph-wrapper');
+
+            function updateMoodLine() {
+                const rect = container.getBoundingClientRect();
+                const dotPositions = Array.from(dots).map(dot => {
+                    const left = (parseFloat(dot.style.left) / 100) * rect.width;
+                    const top = (parseFloat(dot.style.top) / 100) * rect.height;
+                    return { x: left, y: top };
+                });
+
+                if (dotPositions.length === 0) return;
+
+                let pathData = `M ${dotPositions[0].x} ${dotPositions[0].y} `;
+                for (let i = 1; i < dotPositions.length; i++) {
+                    const prev = dotPositions[i - 1];
+                    const curr = dotPositions[i];
+                    const cp1x = prev.x + (curr.x - prev.x) / 2;
+                    pathData += `C ${cp1x} ${prev.y}, ${cp1x} ${curr.y}, ${curr.x} ${curr.y} `;
+                }
+
+                moodPath.setAttribute('d', pathData);
+
+                // Reset animation
+                moodPath.classList.remove('line-animated');
+                void moodPath.offsetWidth; // Trigger reflow
+                moodPath.classList.add('line-animated');
+            }
+
+            // Set colors and active state
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', function () {
+                    dots.forEach(d => d.classList.remove('active'));
+                    this.classList.add('active');
+                    showMoodDetails(this);
+                });
+            });
+
+            function showMoodDetails(dot) {
+                const mood = dot.getAttribute('data-mood');
+                let tooltip = document.querySelector('.mood-detail-tooltip');
+                if (!tooltip) {
+                    tooltip = document.createElement('div');
+                    tooltip.className = 'mood-detail-tooltip';
+                    document.querySelector('.mood-visual').appendChild(tooltip);
+                }
+                tooltip.innerHTML = `<strong>${mood}</strong><p>Click for more details</p>`;
+                tooltip.style.display = 'block';
+                const dotRect = dot.getBoundingClientRect();
+                const visualRect = document.querySelector('.mood-visual').getBoundingClientRect();
+                tooltip.style.left = (dotRect.left - visualRect.left) + 'px';
+                tooltip.style.top = (dotRect.top - visualRect.top - 40) + 'px';
+                setTimeout(() => tooltip.style.display = 'none', 3000);
+            }
+
+            // Init and Handle Resize
+            setTimeout(updateMoodLine, 100);
+            window.addEventListener('resize', updateMoodLine);
+        }
+
+        // Tooltip Style
+        const tooltipStyle = document.createElement('style');
+        tooltipStyle.textContent = `
+            .mood-detail-tooltip {
+                position: absolute;
+                background: rgba(0,0,0,0.8);
+                color: #fff;
+                padding: 5px 10px;
+                border-radius: 5px;
+                font-size: 10px;
+                z-index: 100;
+                pointer-events: none;
+                transform: translateX(-50%);
+                white-space: nowrap;
+            }
+        `;
+        document.head.appendChild(tooltipStyle);
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initMoodGraph();
+            // Start auto-rotation - 5 saniyede bir
+            setInterval(rotateSlides, 5000);
+        });
+
+        // Update mood line function (needs to be accessible globally)
+        window.updateMoodLine = function () {
+            const dots = document.querySelectorAll('.mood-dot');
+            const moodPath = document.getElementById('mood-path');
+            const container = document.getElementById('mood-graph-wrapper');
+
+            if (!dots.length || !moodPath || !container) return;
+
+            const rect = container.getBoundingClientRect();
+            const dotPositions = Array.from(dots).map(dot => {
+                const left = (parseFloat(dot.style.left) / 100) * rect.width;
+                const top = (parseFloat(dot.style.top) / 100) * rect.height;
+                return { x: left, y: top };
+            });
+
+            if (dotPositions.length === 0) return;
+
+            let pathData = `M ${dotPositions[0].x} ${dotPositions[0].y} `;
+            for (let i = 1; i < dotPositions.length; i++) {
+                const prev = dotPositions[i - 1];
+                const curr = dotPositions[i];
+                const cp1x = prev.x + (curr.x - prev.x) / 2;
+                pathData += `C ${cp1x} ${prev.y}, ${cp1x} ${curr.y}, ${curr.x} ${curr.y} `;
+            }
+
+            moodPath.setAttribute('d', pathData);
+
+            // Reset animation
+            moodPath.classList.remove('line-animated');
+            void moodPath.offsetWidth;
+            moodPath.classList.add('line-animated');
+        };
+    </script>
+</body>
+
+</html>
